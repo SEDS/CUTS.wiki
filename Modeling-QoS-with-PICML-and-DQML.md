@@ -13,7 +13,7 @@ With this model, there are a few interpreters we can run:
 * **CUTS** - This will generate the component implementations and workspace generation files to execute the model using CUTS
 * **PICML to DQML** - This will transform the relevant entities in the PICML model into a DQML model
 
-Running the `PICML to DQML` interpreter will prompt for an output directory.  **NOTE** that the output filename will be the same name as the `RootFolder`, so make sure you are not trying to overwrite your `PICML` model.
+Running the `PICML to DQML` interpreter will prompt for an output directory.  The output filename will be the same name as the `RootFolder` with _DQML appended.
 
 Performing the transformation will automatically create as many entities in the `DQML` model as possible.  However, `DQML` is inherently more specific than `PICML` so modelers will have to complete the `DQML` model for their deployment.
 
