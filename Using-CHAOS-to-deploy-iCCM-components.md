@@ -1,8 +1,8 @@
-== Introduction
+## Introduction
 
 CHAOS is a framework that allows you to deploy heterogenous component-based distributed systems. CHAOS allows developers to select a different distributed middleware for each port of a component without the need to change the application logic. 
 
-== Usage
+## Usage
 
 CHAOS is designed to work with existing iCCM projects. Doing so, however, requires minimal changes to avoid symbol clashes. The changes pertain to any project needed to compile a component servant as CHAOS is not concerned with the component's implementation.
 
