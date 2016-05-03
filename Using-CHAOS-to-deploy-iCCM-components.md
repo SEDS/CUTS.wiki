@@ -49,3 +49,9 @@ ports:
   port consumes greeting_ndds => TaoHelloReceiver.greeting
   port consumes greeting_tcpip => TaoHelloReceiver.greeting
 ```
+
+In this example, each port in the CHAOS servant is mapped to the same port/technology in TAO. This is possible because the TAO servant only defines a single port that is of the same type of event. In reality, you want to map to the same port.
+
+## Executing a CHAOS Deployment
+
+You execute a CHAOS deployment the same way you execute a traditional iCCM deployment using the CHAOS locality configuration defined in `$CUTS_ROOT/bin/handlers`.
