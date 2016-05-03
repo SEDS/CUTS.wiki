@@ -12,6 +12,40 @@ CHAOS is designed to work with existing iCCM projects. Doing so, however, requir
 
 3. We then add `TAO_` prefix to each project name and artifact definition (i.e., sharedname, libs, etc.) in the `tao` directory. This ensures we do not have any symbol clashes when CHAOS dynamically loads the library.
 
-4. We then generate the workspace and compile the project. If done correctly, then the `/libs` directory will have the component implementation, chaos component servant, and the component servant for tao, or any other architecture you want to deploy with CHAOS.
+4. We then generate the workspace and compile the project. If done correctly, then the `./libs` directory will have the component implementation, chaos component servant, and the component servant for tao, or any other architecture you want to deploy with CHAOS.
 
- 
+## Deployment Setup
+
+The CHAOS servant expects the component instance to define a property named `CHAOSServantConfig`. This is not to be mistaken with an component attribute because they will appear the same way in the generated deployment file. If you are using CoSMIC, just attach a `Property` to the component instance with the name `CHAOSServantConfig`. The value of the property is the file that details the servants configuration.
+
+### The CHAOS Servant Configuration
+
+The CHAOS servant configuration is a file that defines what distributed middleware to use for a given port. The implementation for each port is taken from the servants we generated for the steps above. The format of the servant configuration is as follows:
+
+```
+servants:
+  servant [alias] [module]:[entryPoint]
+
+ports:
+  port [consumes|emits|publishes] [chaosPortName] => [alias].[aliasPortName]
+```
+
+where:
+
+* alias: Alias name for the distributed middleware-specific servant
+* module: Shared library that contains the distributed middleware-specific servant
+* entryPoint: Factory method for creating the distributed middleware-specific servant
+* chaosPortName: Name of port on chaos component being mapped
+* aliasPortName: Name of port on distributed middleware-specific servant being mapped
+
+Here is an [example CHAOS servant configuration](https://github.com/SEDS/CUTS/blob/master/examples/iccm/HelloWorld/chaos/descriptors/HelloReceiver.cdf) from the HelloWord example:
+
+```
+servants:
+  servant TaoHelloReceiver TAO_HelloWorld_Components_svnt:create_HelloReceiver_Servant
+
+ports:
+  port consumes greeting_ospl => TaoHelloReceiver.greeting
+  port consumes greeting_ndds => TaoHelloReceiver.greeting
+  port consumes greeting_tcpip => TaoHelloReceiver.greeting
+```
