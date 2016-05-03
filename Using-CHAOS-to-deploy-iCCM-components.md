@@ -32,11 +32,11 @@ ports:
 
 where:
 
-* alias: Alias name for the distributed middleware-specific servant
-* module: Shared library that contains the distributed middleware-specific servant
-* entryPoint: Factory method for creating the distributed middleware-specific servant
-* chaosPortName: Name of port on chaos component being mapped
-* aliasPortName: Name of port on distributed middleware-specific servant being mapped
+* *alias:* Alias name for the distributed middleware-specific servant
+* *module:* Shared library that contains the distributed middleware-specific servant
+* *entryPoint:* Factory method for creating the distributed middleware-specific servant
+* *chaosPortName:* Name of port on chaos component being mapped
+* *aliasPortName:* Name of port on distributed middleware-specific servant being mapped
 
 Here is an [example CHAOS servant configuration](https://github.com/SEDS/CUTS/blob/master/examples/iccm/HelloWorld/chaos/descriptors/HelloReceiver.cdf) from the HelloWord example:
 
