@@ -1,8 +1,11 @@
-CUTS allows developers to bind task that handles events to different cores on
-in a multi-core environment. For example, it is possible to bind the threads
+This document details the different core binding strategies supported in CUTS.
+CUTS can bind tasks responsible for handling events to different cores in 
+a multi-core environment. For example, it is possible to bind the threads
 in a single component to one or more cores. It is also possible to bind specific
-ports is a component to one or more cores. In the latter example, it is also possible
-...
+ports is a component to one or more cores. In the latter example, it is also 
+possible configure the number of threads responsible for handling events received
+on the port. Each strategy is designed to allow developers maximal control and
+configuration of how components behave and perform.
 
 ## Collocation Group
 
