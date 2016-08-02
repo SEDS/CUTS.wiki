@@ -44,7 +44,7 @@ a reasonable design decision is to dedicate the port its own processing resource
 
 1. In the `ComponentAssembly` model, switch to the `AssemblyProperties` aspect.
 2. Attach a `SimpleProperty` model element of type `String` directly to the `Component` of interest. 
-3. Set the name of the `SimpleProperty` to `CUTS.CoreBinding`.
+3. Set the name of the `SimpleProperty` to `CUTS.PortConfig`.
 4. Set the value of the property to file path (see below for details on the file's content).
 
 ### CUTS.PortConfig File
