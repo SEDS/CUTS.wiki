@@ -42,3 +42,25 @@ a reasonable design decision is to dedicate the port its own processing resource
 
 ### Usage
 
+1. In the `ComponentAssembly` model, switch to the `AssemblyProperties` aspect.
+2. Attach a `SimpleProperty` model element of type `String` directly to the `Component` of interest. 
+3. Set the name of the `SimpleProperty` to `CUTS.CoreBinding`.
+4. Set the value of the property to file path (see below for details on the file's content).
+
+### CUTS.PortConfig File
+
+This file defines how to configure each port in a component. If a ports does not 
+have a configuration, it then has the default configuration as specified in the
+file or for the architecture, if no default is present in file. The format of
+the file is similar to a Java properties file where each line defines a 
+configuration value.
+
+```
+# default configuration
+@default.thread_count=[N]
+@default.cores=[comma-separated list]
+
+# port configuration
+[name].thread_count=N
+[name].cores=[comma-separated list]
+```
