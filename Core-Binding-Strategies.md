@@ -18,10 +18,10 @@ Manager in DAnCE.
  
 ### Usage
 
-# In the PICML deployment model, switch to the `DeploymentProperties` aspect.
-# Attach a `SimpleProperty` model element of type `String` to the `CollocationGroup` of interest. 
-# Set the name of the `SimpleProperty` to `CPUAffinity`.
-# Set the value of the property to a comma-separated list of the CPUs where
+1. In the PICML deployment model, switch to the `DeploymentProperties` aspect.
+2. Attach a `SimpleProperty` model element of type `String` to the `CollocationGroup` of interest. 
+3. Set the name of the `SimpleProperty` to `CPUAffinity`.
+4. Set the value of the property to a comma-separated list of the CPUs where
 the CPU numbers start at 0. For example, valid values for the list of a 64-core
 machine is [0,63], so 0,4,7 will bind the `CollocationGroup` to core0, core4, and
 core7.
