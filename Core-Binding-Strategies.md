@@ -51,7 +51,7 @@ a reasonable design decision is to dedicate the port its own processing resource
 
 This file defines how to configure each input port in a component. If a port does not 
 have a configuration, it then uses the default configuration as specified in the
-file or for the architecture, if no default is present in file. The format of
+file. If no default is present in the file, it will use the default configuration for the architecture. The format of
 the file is similar to a Java properties file where each line defines a 
 configuration value.
 
