@@ -34,9 +34,11 @@ Core binding at the port level binds an individual port in a component to
 a single core, or a set of cores. This functionality is not inherently supported
 in component-based design because an event is typically handled by the same thread
 as it passes through the different levels of the middleware as it makes it way to 
-the application-level. The benefit of port-level binding is that it allows
+the application-level. The benefit of port-level binding is it allows
 system designers to segment component traffic so that its ports have dedicated
-resources for processing events.
+resources for processing events. For example, if a single port on a component is
+known to receive a large number of events when compared to its other ports, then
+a reasonable design decision is to dedicate the port its own processing resources.
 
 ### Usage
 
