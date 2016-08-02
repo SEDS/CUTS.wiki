@@ -7,12 +7,23 @@ possible configure the number of threads responsible for handling events receive
 on the port. Each strategy is designed to allow developers maximal control and
 configuration of how components behave and perform.
 
-## Collocation Group
+## Process/Container
 
-Currently, CUTS supports setting the CPU affinity for Collocation Groups, which will impact the Locality Manager it represents and the components that are associated with the group.
+### Purpose
 
-The property to use to set the CPU affinity for an item is a SimpleProperty of type String, named "CPUAffinity". The value should be a comma-separated list of the CPUs you would like the associated item to be able to run on. Valid CPU numbers start at 0, e.g. if you had a 64-core machine and you wanted something to run on the first and last cores, the value of CPUAffinity would be "0,63".
+Core binding at the process/container level binds all components deployed to
+a collocation group to the same set of cores. In terms of implementation
+details, the collocation group core bindings have side-effects on the Locality 
+Manager in DAnCE.
+ 
+### Usage
 
-To set the CPU affinity for a Locality Manager, add a CPUAffinity property to the DeploymentProperties aspect of your DeploymentPlan and connect it to the CollocationGroup. 
+# In the PICML deployment model, switch to the `DeploymentProperties` aspect.
+# Attach a `SimpleProperty` model element of type `String` to the `CollocationGroup` of interest. 
+# Set the name of the `SimpleProperty` to `CPUAffinity`.
+# Set the value of the property to a comma-separated list of the CPUs where
+the CPU numbers start at 0. For example, valid values for the list of a 64-core
+machine is [0,63], so 0,4,7 will bind the `CollocationGroup` to core0, core4, and
+core7.
 
 ## Ports
