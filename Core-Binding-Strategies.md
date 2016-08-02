@@ -30,12 +30,12 @@ and core7, respectively.
 
 ### Purpose
 
-Core binding at the port level binds an individual port in a component to 
+Core binding at the port level binds an individual input port in a component to 
 a single core, or a set of cores. This functionality is not inherently supported
 in component-based design because an event is typically handled by the same thread
 as it passes through the different levels of the middleware as it makes it way to 
 the application-level. The benefit of port-level binding is it allows
-system designers to segment component traffic so that its ports have dedicated
+system designers to segment component traffic so that its input ports have dedicated
 resources for processing events. For example, if a single port on a component is
 known to receive a large number of events when compared to its other ports, then
 a reasonable design decision is to dedicate the port its own processing resources.
@@ -49,8 +49,8 @@ a reasonable design decision is to dedicate the port its own processing resource
 
 ### CUTS.PortConfig File
 
-This file defines how to configure each port in a component. If a ports does not 
-have a configuration, it then has the default configuration as specified in the
+This file defines how to configure each input port in a component. If a port does not 
+have a configuration, it then uses the default configuration as specified in the
 file or for the architecture, if no default is present in file. The format of
 the file is similar to a Java properties file where each line defines a 
 configuration value.
