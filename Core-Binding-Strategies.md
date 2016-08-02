@@ -1,5 +1,3 @@
-# Core Binding Strategies
-
 CUTS allows developers to bind task that handles events to different cores on
 in a multi-core environment. For example, it is possible to bind the threads
 in a single component to one or more cores. It is also possible to bind specific
