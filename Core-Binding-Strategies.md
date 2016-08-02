@@ -23,7 +23,7 @@ Manager in DAnCE.
 3. Set the name of the `SimpleProperty` to `CPUAffinity`.
 4. Set the value of the property to a comma-separated list of the CPUs where
 the CPU numbers start at 0. For example, valid values for the list of a 64-core
-machine is [0,63], so 0,4,7 will bind the `CollocationGroup` to core0, core4, and
-core7.
+machine is [0,63]. A list of 0,4,7 will bind the `CollocationGroup` to core0, core4, 
+and core7, respectively.
 
 ## Ports
